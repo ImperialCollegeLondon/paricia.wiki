@@ -24,13 +24,12 @@ The query time has also been tested in both scenarios, including in this time th
 records = Measurement.objects.filter(
     station=station, variable=variable, time__range=(start_date, end_date)
 )
-records_df = pd.DataFrame
+records_df = pd.DataFrame.from_records(records.values())
 ```
 
 A random date range has been used in each case. The results are shown in the following plot.
 
 ![Query time (including creating a pd Dataframe) as a function of days queried (1 day = 288 records)](https://github.com/ImperialCollegeLondon/paricia/assets/6095790/f275a003-2d1f-4863-989b-19cd7c988e9d)
-.from_records(records.values())
 
 As it can be seen, the larger the query (the longer the time range), the more records need to be retrieved and therefore the longer it takes to complete the process. However, 
 
