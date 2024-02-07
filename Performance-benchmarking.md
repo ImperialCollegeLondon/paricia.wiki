@@ -36,6 +36,8 @@ As it can be seen, the larger the query (the longer the time range), the more re
 1. there seems to be no difference in performance based on the density of records per chunk (scenario 1 vs scenario 2 in the region they overlap);
 2. queries less than 2-years long are mostly in the sub-second range, which should result in an acceptable end-user experience.
 
+It is unclear why there seems to be some branching in the plots (for both cases) when making small queries, but still the query time is pretty small and might be related with some internal database querying process, so it should not have a bit impact. 
+
 # Conclusions
 
 Based on these observations, it seems that reducing the number of measurement models (i.e. database tables) do not have a detrimental effect in the performance of the database as such performance is dominated by the number of records per chunk, which is very small for a PostgreSQL DB in the two scenarios considered. 
