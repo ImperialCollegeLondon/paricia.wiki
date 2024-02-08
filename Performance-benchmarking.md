@@ -38,9 +38,17 @@ As it can be seen, the larger the query (the longer the time range), the more re
 
 It is unclear why there seems to be some branching in the plots (for both cases) when making small queries, but still the query time is pretty small and might be related with some internal database querying process, so it should not have a bit impact. 
 
+# Low resources
+
+The analysis for Scenario 1 has been repeated limiting the resources available to up to 1 CPU and 4 Gb of memory to closely match what is likely to be available in the real web server. The results, overlayed with the previous data is shown in the next two plots. 
+
+![Injection time per 100k records (bulk creation) as a function of number of existing records in the database](https://github.com/ImperialCollegeLondon/paricia/assets/6095790/6c8a2b2c-74d6-4946-ba64-540fa97f9501)
+
+![Query time (including creating a pd Dataframe) as a function of days queried (1 day = 288 records) (1)](https://github.com/ImperialCollegeLondon/paricia/assets/6095790/e08bfb92-6c1b-46a1-b43c-efe384f51d29)
+
+As it can be seen, no obvious difference can be observed, suggesting that the performance is not likely to be limited by running Paricia with few resources. 
+
 # Conclusions
 
 Based on these observations, it seems that reducing the number of measurement models (i.e. database tables) do not have a detrimental effect in the performance of the database as such performance is dominated by the number of records per chunk, which is very small for a PostgreSQL DB in the two scenarios considered. 
-
-
 
