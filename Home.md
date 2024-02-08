@@ -1,1 +1,1 @@
-Welcome to the paricia wiki!
+- [Performance benchmarking](https://github.com/ImperialCollegeLondon/paricia/wiki/Performance-benchmarking)
