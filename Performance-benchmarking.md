@@ -48,6 +48,26 @@ The analysis for Scenario 1 has been repeated limiting the resources available t
 
 As it can be seen, no obvious difference can be observed, suggesting that the performance is not likely to be limited by running Paricia with few resources. 
 
+# Low resources and file creation
+
+A final scenario is included in which, in addition to having low resources (lower, actually: 1 CPU and 2 Gb of RAM), the file is exported as CSV and saved to disk, to have a better comparison with the query benchmarking provided in [this issue](https://github.com/ImperialCollegeLondon/paricia/issues/116#issuecomment-1934658966). In particular, the code timed is:
+
+```python
+records = Measurement.objects.filter(
+    station=station, variable=variable, time__range=(start_date, end_date)
+)
+records_df = pd.DataFrame.from_records(records.values())
+records_df.to_csv(f"scratch/temp/{start_date}_{end_date}_{station}_{variable}.csv")
+```
+
+The result are included in the following plot.
+
+![Query time](https://github.com/ImperialCollegeLondon/paricia/assets/6095790/a138a525-7ccf-435a-b148-5174df02bbde)
+
+As it can be seen, the time is now significantly higher, around twice the previous results, but still below the marks of the current system for a similar size query. For example, retrieving and saving as CSV 400k records (~4 years for 1 record every 5 min) takes around 4s, compared to the 7s in the current system.
+
+We need to keep in mind that this comparison might be strongly influenced by the disk writing speed and the network speed, so the comparison must be taken with care.
+
 # Conclusions
 
 Based on these observations, it seems that reducing the number of measurement models (i.e. database tables) do not have a detrimental effect in the performance of the database as such performance is dominated by the number of records per chunk, which is very small for a PostgreSQL DB in the two scenarios considered. 
